@@ -4,9 +4,9 @@ Here we are going to setup the prior distributions, choose the starting state an
 
 With the R matrix we can simultaneously estimate the rate of evolution of each trait and the pattern of evolutionary correlation among the traits.
 
-Before moving forward with the examples, make sure that you have the 'ratematrix' package installed:
+Before moving forward with the examples, make sure that you have the 'ratematrix' package installed. You need the package 'devtools' for that.
 ```
-devtools()
+devtools::install_github("Caetanods/ratematrix")
 ```
 
 In this example we will explore the evolution of head length and tail length of species of Anoles lizards distributed in the mainland and in the Caribbean islands.
