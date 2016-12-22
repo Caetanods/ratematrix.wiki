@@ -34,7 +34,7 @@ estimateTimeMCMC(data=anoles$data[,2:3], phy=anoles$phy, gen=100000)
 ## My computer estimated 0.4 hours (~24 min).
 ``` 
 
-Now we can run the MCMC. The `ratematrixMCMC` is the main function of the package. Read the help page for more information.
+Now we can run the MCMC. The `ratematrixMCMC` is the main function of the package. Read the help page for more information. Note that the starting state is the MLE estimate. This is an option to make the MCMC chain shorter, because the starting state is already in a good region of the likelihood.
 ```
 handle <- ratematrixMCMC(data=anoles$data[,2:3], phy=anoles$phy, prior="empirical_mean", start="mle"
                        , gen=100000, outname="anoles_example")
@@ -45,6 +45,13 @@ Note that in the command line above the function is returning the output to an o
 ![](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/working_directory.png)<br/>
 **Figure 2:** Example of working directory with output files.
 
-The 'handle' object will be key to a series of functions downstream. The '.rds' file in your working directory is another copy of the 'handle'. You can load the 'handle' from file (using `readRDS`) to continue your analysis. Now let's load the posterior distribution, Make a couple of plots and check for convergence.
+The 'handle' object will be key to a series of functions downstream. The '.rds' file in your working directory is another copy of the 'handle'. You can load the 'handle' from file (using `readRDS`) to continue your analysis. Now let's load the posterior distribution, make a couple of plots and check for convergence.
 ```
+## An example of how to read the 'handle' from file.
+## handle <- readRDS("anoles_example.68292.mcmc.handle.rds")
+post <- readMCMC(handle=handle, burn=0.25, thin=100)
+checkConvergence(post)
+logAnalizer(handle=handle, burn=0.25, thin=100)
+plotRatematrix(chain=post, colors=c("aquamarine3","tan3"), l.cex=1, set.xlim=c(0, 0.02))
+plotRootValue(chain=post)
 ```
