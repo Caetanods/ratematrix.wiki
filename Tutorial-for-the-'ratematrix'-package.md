@@ -86,7 +86,7 @@ plotRatematrix(chain=post, colors=c("aquamarine3","tan3"), l.cex=1, set.xlim=c(0
 plotRootValue(chain=post)
 ```
 ![](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/plotRatematrix.png)<br/>
-**Figure 4:** Posterior distribution for the evolutionary rate matrix. See `plotRatematrix` for details.
+**Figure 4:** Posterior distribution for the evolutionary rate matrix. See `plotRatematrix` for more details.<br/>
 ![](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/plotRoot.png)<br/>
 **Figure 5:** Posterior distribution for the root values.
 
@@ -98,4 +98,9 @@ We know that the results of the MCMC chain are ok, but they are not great yet. M
 
 To do this we need the 'handle' object for the chain and the files showed on **Figure 2**:
 ```
+handle <- continueMCMC(handle=handle, add.gen=100000)
 ```
+
+This function will start another MCMC from where the last MCMC stopped. It will append the new samples to the same files and use all the setup from the previous MCMC run. Note that the 'handle' object was replaced by the output of `continueMCMC`, this is important to keep the information about the MCMC coherent for downstream analysis. Here we are adding another 100000 generations to the MCMC, such that we will have a total of 200000 generations at the end.
+
+Try to check the plots, convergence, and log information for this updated MCMC chain.
