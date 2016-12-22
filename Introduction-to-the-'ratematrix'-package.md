@@ -11,7 +11,7 @@ devtools::install_github("Caetanods/ratematrix")
 
 **Working example: Morphology of _Anolis_ lizards**
 
-In this example we will explore the evolution of head length and tail length among species of _Anolis_ lizards distributed in the mainland and in the Caribbean islands. We will test whether there is a change in the evolutionary correlation between head and tail length and the transition from the mainland to the Caribbean islands.
+In this example we will explore the evolution of head length and tail length among species of _Anolis_ lizards distributed in the mainland and in the Caribbean islands.
 
 First we load the package and the data.
 ```
