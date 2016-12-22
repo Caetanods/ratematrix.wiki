@@ -7,11 +7,19 @@ Before moving forward with the examples, make sure that you have the 'ratematrix
 devtools::install_github("Caetanods/ratematrix")
 ```
 
-In this example we will explore the evolution of head length and tail length among species of Anoles lizards distributed in the mainland and in the Caribbean islands. We will test whether there is a change in the evolutionary correlation between head and tail length and the transition from the mainland to the Caribbean islands.
+In this example we will explore the evolution of head length and tail length among species of _Anolis_ lizards distributed in the mainland and in the Caribbean islands. We will test whether there is a change in the evolutionary correlation between head and tail length and the transition from the mainland to the Caribbean islands.
 
 First we load the package and the data.
 ```
 library(ratematrix)
 data(anoles)
 ```
+
+In order to plot the phylogenetic tree and see the distribution of the mainland and island anole species we need to load the 'phytools' package.
+```
+library(phytools)
+cols <- setNames(c("tan3","aquamarine3"),c("mainland","island"))
+plotSimmap(tree=anoles$phy, colors=cols, fsize=0.6, lwd=3)
+```
+![](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/phy_map_anoles.png)
 
