@@ -21,5 +21,6 @@ library(phytools)
 cols <- setNames(c("tan3","aquamarine3"),c("mainland","island"))
 plotSimmap(tree=anoles$phy, colors=cols, fsize=0.6, lwd=3)
 ```
-![](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/phy_map_anoles.png)
+![Phylogeny of anole species. Islands lineages showed in 'aquamarine' and mainland species in 'brown'.](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/phy_map_anoles.png)
 
+Most species in this tree 
