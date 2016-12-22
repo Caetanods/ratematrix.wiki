@@ -1,17 +1,17 @@
-Tutorial for the 'ratematrix' package
+Here we are going to setup prior distributions, choose the starting state of the chain and run a Bayesian estimate using Markov-chain Monte Carlo for the multivariate Brownian-motion model. The objective of the model is to understand the patterns of evolutionary integration among traits. This model has two parameters, the evolutionary rate matrix (R) and a vector of root values for the traits. The evolutionary rate matrix (R) is a variance-covariance matrix that describes the evolutionary rate for each trait in the diagonal and the evolutionary covariance among each pair of traits in the off-diagonals.
 
-Here we are going to setup the prior distributions, choose the starting state and run a Markov-chain Monte Carlo for the multivariate Brownian-motion model using a set of two or more continuous traits for the species and a phylogenetic tree. The objective of this model is to understand the patterns of evolutionary integration among traits. The evolutionary rate matrix (R) is a variance-covariance matrix that describes the evolutionary rate for each trait in the diagonal and the evolutionary covariance among each pair of traits in the off-diagonals.
+With the R matrix we can simultaneously estimate the rate of evolution for each trait and the pattern of evolutionary correlation among traits. Furthermore, our Bayesian implementation also make it possible to incorporate uncertainty related to phylogenetic reconstruction and stochastic mapping of the rate regimes. This tutorial will also cover this topics.
 
-With the R matrix we can simultaneously estimate the rate of evolution of each trait and the pattern of evolutionary correlation among the traits.
-
-Before moving forward with the examples, make sure that you have the 'ratematrix' package installed. You need the package 'devtools' for that.
+Before moving forward with the examples, make sure that you have the 'ratematrix' R package installed. You need the package 'devtools' for that.
 ```
 devtools::install_github("Caetanods/ratematrix")
 ```
 
-In this example we will explore the evolution of head length and tail length of species of Anoles lizards distributed in the mainland and in the Caribbean islands.
+In this example we will explore the evolution of head length and tail length among species of Anoles lizards distributed in the mainland and in the Caribbean islands. We will test whether there is a change in the evolutionary correlation between head and tail length and the transition from the mainland to the Caribbean islands.
 
 First we load the package and the data.
 ```
 library(ratematrix)
+data(anoles)
 ```
+
