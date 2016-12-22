@@ -15,12 +15,36 @@ library(ratematrix)
 data(anoles)
 ```
 
-In order to plot the phylogenetic tree and see the distribution of the mainland and island anole species we need to load the 'phytools' package.
+In order to plot the phylogenetic tree and see the distribution of the mainland and island anole species we need to load the `'phytools'` package.
 ```
 library(phytools)
 cols <- setNames(c("tan3","aquamarine3"),c("mainland","island"))
 plotSimmap(tree=anoles$phy, colors=cols, fsize=0.6, lwd=3)
 ```
-![Phylogeny of anole species. Islands lineages showed in 'aquamarine' and mainland species in 'brown'.](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/phy_map_anoles.png)
+![](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/phy_map_anoles.png)
+**Figure 1:** Phylogeny of the anole species. Island lineages showed in green and mainland lineages in brown.
 
-Most species in this tree 
+Notice that although we are fitting two different regimes to the tree, those are not monophyletic. The biogeographic history of anole diversification comprise of multiple transition events between the mainland and the Caribbean islands. This is not a problem for the model. We can assign regimes to any portion of the tree. The method is flexible and allows for the same branch length to be divided among different rate regimes.
+
+Now we will setup and run a MCMC chain to estimate two independent evolutionary rate matrices to this tree, one for each regime, and an unique vector of root values. This analysis will use a marginally uniform prior for the evolutionary rate matrices. This prior assumes that every correlation structure among traits has the same probability. We are going to use an uniform prior on the vector of standard deviations, which assumes equal probability for any value within the interval (and 0 outside). In contrast, we are setting a normally distributed prior for the root value with mean equal to the mean of the species trait data. This prior is indeed informative. We recommend using an informative prior with the single objective of facilitating the convergence of the MCMC chain. The issue is that there is not enough information in the observed data to properly estimate the root value of a Brownian-motion model, because a fast degradation of information happens as we traverse the tree from the tips of the phylogeny towards the root. The estimated root value under a Brownian-motion model is generally around the mean of the species traits. Thus, a normally distributed prior around the species mean is a good approximation of the estimate and will facilitate significantly the convergence of the chain.
+
+First we can check how much time it will take to run the MCMC chain. The time to run is influenced by both the number of species and traits. Use the `estimateTimeMCMC` function to make a time estimate:
+```
+estimateTimeMCMC(data=anoles$data[,2:3], phy=anoles$phy, gen=100000)
+## My computer estimated 0.4 hours (~24 min).
+``` 
+
+Now we can run the MCMC. The `ratematrixMCMC` is the main function of the package. Read the help page for more information.
+```
+handle <- ratematrixMCMC(data=anoles$data[,2:3], phy=anoles$phy, prior="empirical_mean", start="mle"
+                       , gen=100000, outname="anoles_example")
+```
+
+Note that in the command line above the function is returning the output to an object named 'handle'. This object is a list that stores all the information needed to run the MCMC chain. However, the samples from the posterior distribution are written to two files in your current working directory. You will see something like this (the series of numbers are unique identifiers and will change every time):
+
+![](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/working_directory.png)<br/>
+**Figure 2:** Example of working directory with output files.
+
+The 'handle' object will be key to a series of functions downstream. The '.rds' file in your working directory is another copy of the 'handle'. You can load the 'handle' from file (using `readRDS`) to continue your analysis. Now let's load the posterior distribution, Make a couple of plots and check for convergence.
+```
+```
