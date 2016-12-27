@@ -5,7 +5,7 @@ With the R matrix we can simultaneously estimate the rate of evolution for each 
 **Package installation**
 
 Before moving forward with the examples, make sure that you have the 'ratematrix' R package installed. You need the package 'devtools' for that.
-```{r,R.options=list(max.print=20)}
+```{r}
 devtools::install_github("Caetanods/ratematrix")
 ```
 
@@ -14,13 +14,13 @@ devtools::install_github("Caetanods/ratematrix")
 In this example we will explore the evolution of head length and tail length among species of _Anolis_ lizards distributed in the mainland and in the Caribbean islands.
 
 First we load the package and the data.
-```{r,R.options=list(max.print=20)}
+```{r}
 library(ratematrix)
 data(anoles)
 ```
 
 In order to plot the phylogenetic tree and see the distribution of the mainland and island anole species we need to load the `'phytools'` package.
-```{r,R.options=list(max.print=20)}
+```{r}
 library(phytools)
 cols <- setNames(c("tan3","aquamarine3"),c("mainland","island"))
 plotSimmap(tree=anoles$phy, colors=cols, fsize=0.6, lwd=3)
@@ -35,13 +35,13 @@ Notice that although we are fitting two different regimes to the tree, those are
 Now we will setup and run a MCMC chain to estimate two independent evolutionary rate matrices to this tree, one for each regime, and an unique vector of root values. This analysis will use a marginally uniform prior for the evolutionary rate matrices. This prior assumes that every correlation structure among traits has the same probability. We are going to use an uniform prior on the vector of standard deviations, which assumes equal probability for any value within the interval (and 0 outside). In contrast, we are setting a normally distributed prior for the root value with mean equal to the mean of the species trait data. This prior is indeed informative. We recommend using an informative prior with the single objective of facilitating the convergence of the MCMC chain. The issue is that there is not enough information in the observed data to properly estimate the root value of a Brownian-motion model, because a fast degradation of information happens as we traverse the tree from the tips of the phylogeny towards the root. The estimated root value under a Brownian-motion model is generally around the mean of the species traits. Thus, a normally distributed prior around the species mean is a good approximation of the estimate and will facilitate significantly the convergence of the chain.
 
 First we can check how much time it will take to run the MCMC chain. The time to run is influenced by both the number of species and traits. Use the `estimateTimeMCMC` function to make a time estimate:
-```{r,R.options=list(max.print=20)}
+```{r}
 estimateTimeMCMC(data=anoles$data[,2:3], phy=anoles$phy, gen=100000)
 ## My computer estimated 0.4 hours (~24 min).
 ``` 
 
 Now we can run the MCMC. The `ratematrixMCMC` is the main function of the package. Read the help page for more information. Note that the starting state is the MLE estimate. This is an option to make the MCMC chain shorter, because the starting state is already in a good region of the likelihood.
-```{r,R.options=list(max.print=20)}
+```{r}
 handle <- ratematrixMCMC(data=anoles$data[,2:3], phy=anoles$phy, prior="empirical_mean", start="mle"
                          , gen=100000, outname="anoles_example")
 ```
@@ -52,7 +52,7 @@ Note that in the command line above the function is returning the output to an o
 **Figure 2:** Example of working directory with output files.
 
 The 'handle' object will be key to a series of functions downstream. The '.rds' file in your working directory is another copy of the 'handle'. You can load the 'handle' from file (using `readRDS`) to continue your analysis. Now let's load the posterior distribution, make a couple of plots and check for convergence.
-```{r,R.options=list(max.print=20)}
+```{r}
 ## An example of how to read the 'handle' from file.
 ## handle <- readRDS("anoles_example.68292.mcmc.handle.rds")
 post <- readMCMC(handle=handle, burn=0.25, thin=100)
@@ -71,7 +71,7 @@ checkConvergence(post)
 ```
 
 The `readMCMC` function reads the MCMC file from the directory. `checkConvergence` makes a convergence test (see help page) and computes the effective sample size (ESS) of the posterior. This convergence test uses only a single chain, however we strongly recommend users to make convergence tests with at least two independent MCMC chains (see **CONVERGENCE TUTORIAL**).
-```{r,R.options=list(max.print=20)}
+```{r}
 logAnalizer(handle=handle, burn=0.25, thin=100)
 ## Acceptance ratio for the MCMC and parameters:
 ##         All correlation          sd        root 
@@ -81,7 +81,7 @@ logAnalizer(handle=handle, burn=0.25, thin=100)
 **Figure 3:** Trace plot for the log-likelihood and acceptance ration of the model.
 
 `logAnalizer` makes a trace plot of the likelihood of the model and of the acceptance ratio for the parameters of the model. In this example the acceptance ratio for the parameters of the evolutionary rate matrix ('correlation' and 'sd') are too high. We could make the MCMC sampler more efficient by tunning the proposal parameters (see **TUNNING MCMC PROPOSAL TUTORIAL**). We also see that the ESS for the posterior is not that great. Well, in this case we need to run the MCMC chain for longer.
-```{r,R.options=list(max.print=20)}
+```{r}
 plotRatematrix(chain=post, colors=c("aquamarine3","tan3"), l.cex=1, set.xlim=c(0, 0.02))
 plotRootValue(chain=post)
 ```
@@ -97,7 +97,7 @@ plotRootValue(chain=post)
 We know that the results of the MCMC chain are ok, but they are not great yet. Maybe we want to run the MCMC for longer, so that we can get higher ESS, more robust convergence, or better looking plots. Since Bayesian analyses do take time to run, we implemented an easy way to continue or add generations to an existing MCMC chain.
 
 To do this we need the 'handle' object for the chain and the files showed on **Figure 2**:
-```{r,R.options=list(max.print=20)}
+```{r}
 handle <- continueMCMC(handle=handle, add.gen=100000)
 ```
 
