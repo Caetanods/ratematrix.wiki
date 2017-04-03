@@ -72,7 +72,7 @@ checkConvergence(post)
 
 The `readMCMC` function reads the MCMC file from the directory. `checkConvergence` makes a convergence test (see help page) and computes the effective sample size (ESS) of the posterior. This convergence test uses only a single chain, however we strongly recommend users to make convergence tests with at least two independent MCMC chains (see **CONVERGENCE TUTORIAL**).
 ```{r}
-logAnalizer(handle=handle, burn=0.25, thin=100)
+logAnalyzer(handle=handle, burn=0.25, thin=100)
 ## Acceptance ratio for the MCMC and parameters:
 ##         All correlation          sd        root 
 ##  0.29427430  0.76165113  0.73102530  0.02396804
@@ -80,7 +80,7 @@ logAnalizer(handle=handle, burn=0.25, thin=100)
 ![](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/log_analyzer_plot.png)<br/>
 **Figure 3:** Trace plot for the log-likelihood and acceptance ration of the model.
 
-`logAnalizer` makes a trace plot of the likelihood of the model and of the acceptance ratio for the parameters of the model. In this example the acceptance ratio for the parameters of the evolutionary rate matrix ('correlation' and 'sd') are too high. We could make the MCMC sampler more efficient by tunning the proposal parameters (see **TUNNING MCMC PROPOSAL TUTORIAL**). We also see that the ESS for the posterior is not that great. Well, in this case we need to run the MCMC chain for longer.
+`logAnalyzer` makes a trace plot of the likelihood of the model and of the acceptance ratio for the parameters of the model. In this example the acceptance ratio for the parameters of the evolutionary rate matrix ('correlation' and 'sd') are too high. We could make the MCMC sampler more efficient by tunning the proposal parameters (see **TUNNING MCMC PROPOSAL TUTORIAL**). We also see that the ESS for the posterior is not that great. Well, in this case we need to run the MCMC chain for longer.
 ```{r}
 plotRatematrix(chain=post, colors=c("aquamarine3","tan3"), l.cex=1, set.xlim=c(0, 0.02))
 plotRootValue(chain=post)
