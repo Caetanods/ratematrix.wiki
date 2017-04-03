@@ -63,19 +63,19 @@ Now we can plot the prior used for this analysis. Note that the prior on the roo
 ```{r}
 plotPrior(handle=handle.unif.root, root=TRUE)
 ```
-** INSERT FIGURE HERE **
+![](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/Figure_01.png)
 
 In the same way, it is simple to make a quick check on the prior distribution for the evolutionary rate matrix (**R**)
 ```{r}
 plotPrior(handle=handle.unif.root, set.xlim=c(-10,10))
 ```
-** INSERT FIGURE HERE **
+![](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/Figure_02.png)
 
 Here we plot the posterior distribution for the vector of root values. Vertical red lines show the true parameter value used to simulate the data.
 ```{r}
 plotRootValue(post.unif.root, vline.values = c(5,10), vline.color = c("red","red"))
 ```
-** INSERT FIGURE HERE **
+![](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/Figure_03.png)
 
 This plot makes it clear that the posterior distribution includes the true parameter value within its 95% highest posterior density (HPD) interval. This result is expected, since we simulated data under the model.
 
@@ -109,11 +109,14 @@ checkConvergence(post.norm.root)
 ```
 
 The Heidel test suggests the single chain reached convergence. Now we can make plots of the prior and posterior distributions.
-```{r, fig.height=4, fig.width=6}
+```{r}
 plotPrior(handle=handle.norm.root, root=TRUE)
+```
+![](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/Figure_04.png)
+```{r}
 plotRootValue(post.norm.root, vline.values = c(5,10), vline.color = c("red","red"))
 ```
-** INSERT FIGURE HERE **
+![](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/Figure_05.png)
 
 Note how the true parameter value for root of trait_1 (red line) is away from the prior distributions whereas the root value for trait_2 is. Now compare the plot of the prior distribution with the plot for the posterior. While doing this pay attention to the x axes of the two plots, since the range is different. Both plotting functions have parameters to control the range of the x axis (see `set.xlim`). 
 
@@ -122,8 +125,12 @@ Also note that the true value for trait_1 is not within a high density of the pr
 ## Check the summary and quartiles for the prior distributions.
 ## Prior for trait 1:
 summary( rnorm(1000, 0, 1) )
+## >      Min.   1st Qu.    Median      Mean   3rd Qu.      Max. 
+## > -2.733000 -0.711100  0.005041 -0.023310  0.675500  2.768000
 ## Prior for trait 2:
 summary( rnorm(1000, 15, 2) )
+## >    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+## >   8.145  13.820  14.970  14.980  16.260  20.510
 ```
 
 The true value of trait_1 is far from the prior distribution. For trait_2, the true value is within the first quartile of the prior. In this example the posterior distribution was updated in the direction of the true parameter value of the model, but the effect of the prior is strong and biased the results.
@@ -148,17 +155,23 @@ First plot the prior for the entire **R** matrix, which is a variance-covariance
 ```{r}
 plotPrior(handle.unif.root, n = 10000, root = FALSE, set.xlim=c(-10,10), alphaEll=0.5)
 ```
-** INSERT FIGURE HERE **
+![](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/Figure_06.png)
 
 Now we can decompose this distribution of variance-covariance matrices in a distribution of correlation matrices and another distribution of standard variations for each trait. For this, we will use the function `samplePrior` to take samples from the prior distribution on the correlation structure and standard deviations separately. One can also use this function to sample the variance-covariance matrices instead of their different components.
 ```{r}
 ss <- samplePrior(n=1000, prior=unif.prior, sample.sd = TRUE, rebuild.R = FALSE)
 corr <- sapply(ss$matrix, function(x) cov2cor(x)[1,2] )
 hist( corr, main="Correlation between traits")
+```
+![](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/Figure_07.png)
+```{r}
 hist( ss$sd[,1], main="Standard deviation - trait 1")
+```
+![](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/Figure_08.png)
+```{r}
 hist( ss$sd[,2], main="Standard deviation - trait 2")
 ```
-** INSERT FIGURE HERE **
+![](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/Figure_09.png)
 
 Note from these plots that the prior on the correlation is uniformly distributed between -1 and 1. On the other hand, the standard deviations show a log-normal distribution, just as we set it to be. It is difficult to see from the plot of the whole **R** matrix that the correlations are uniformly distributed, but this is made clearer by transforming the covariance into a correlation.
 
@@ -167,7 +180,7 @@ We already performed the analysis using this data and prior. So we will just plo
 plotRatematrix(chain=post.unif.root, set.leg = c("trait_1", "trait_2"), point.matrix = list(R)
                , point.color = "red", point.wd = 1.5)
 ```
-** INSERT FIGURE HERE **
+![](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/Figure_10.png)
 
 Note that the posterior distribution in this case is congruent with the true parameter value used to generated the data.
 
@@ -199,27 +212,34 @@ corr.prior <- makePrior(r = 2, p = 1, den.mu = "unif", par.mu = par.mu, den.sd =
 ```
 
 We can take samples of this prior and make independent plots for the distribution of correlations and standard deviations.
-```{r, fig.height=4, fig.width=4, fig.show="hold"}
+```{r}
 ss.corr <- samplePrior(n = 1000, prior=corr.prior, sample.sd = TRUE, rebuild.R = FALSE)
 corr.p <- sapply(ss.corr$matrix, function(x) cov2cor(x)[1,2] )
 hist( corr.p, main="Correlation between traits")
+```
+![](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/Figure_11.png)
+```{r}
 hist( ss.corr$sd[,1], main="Standard deviation - trait 1")
+```
+![](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/Figure_12.png)
+```{r}
 hist( ss.corr$sd[,2], main="Standard deviation - trait 2")
 ```
-** INSERT FIGURE HERE **
+![](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/Figure_13.png)
 
 Notice how the distribution of standard deviations has not changed even after modifying the prior on the correlation. This allows for great flexibility for setting prior distributions when using the `ratematrix` package. Note that we successfully set the prior on the correlations as intended (nice!).
 
 The chosen prior is very informative and is does not span the true parameter value for the simulation. The true correlation value used in the simulations is:
 ```{r}
 cov2cor(R)[1,2]
+## > [1] 0.4
 ```
 
 After sampling from the prior distribution using `samplePrior` we can apply the function `plotRatematrix` to make a plot of the distribution of **R** matrices. The function `plotratematrix` will rebuild the variance-covariance matrices from the joint distribution of correlation matrices and standard deviations prior to making the plot. This is possible because `samplePrior` produces output in the same format as the `readMCMC` function.
 ```{r}
 plotRatematrix(ss.corr, set.xlim = c(-10,10), show.zero = TRUE)
 ```
-** INSERT FIGURE HERE **
+![](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/Figure_14.png)
 
 We can compare this prior distribution with the prior distribution used in the previous analysis. It is possible to see how the covariance term is much more tightly distributed around 0.
 
@@ -242,7 +262,7 @@ checkConvergence(post.corr.zero)
 plotRatematrix(post.corr.zero, point.matrix = list(R), point.color = "red", point.wd = 1.5
                , show.zero = TRUE)
 ```
-** INSERT FIGURE HERE **
+![](https://github.com/Caetanods/ratematrix/raw/master/wiki_images/Figure_15.png)
 
 The result is similar to when we set an informative prior to the vector of root values. The posterior distribution for the evolutionary covariance among traits is not centered in the true parameter value whereas it was in the previous analysis with the marginally uniform prior. The bias is also predictable; the posterior distribution has shifted towards the zero value.
 
