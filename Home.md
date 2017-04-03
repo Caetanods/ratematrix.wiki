@@ -4,4 +4,6 @@ Welcome to the extended documentation for the `'ratematrix'` package. Here you w
 
 [Introduction to the 'ratematrix' package](https://github.com/Caetanods/ratematrix/wiki/Introduction-to-the-'ratematrix'-package)<br/>
 
+[Using prior distributions with 'ratematrix'](https://github.com/Caetanods/ratematrix/wiki/Using-prior-distributions-with-'ratematrix')<br/>
+
 **Technical details for the package:**
