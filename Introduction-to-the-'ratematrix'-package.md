@@ -6,7 +6,7 @@ With the R matrix we can simultaneously estimate the rate of evolution for each 
 
 Before moving forward with the examples, make sure that you have the 'ratematrix' R package installed. You need the package 'devtools' for that.
 ```{r}
-devtools::install_github("Caetanods/ratematrix")
+devtools::install_github("Caetanods/ratematrix", build_vignettes = TRUE)
 ```
 
 **Working example: Morphology of _Anolis_ lizards**
